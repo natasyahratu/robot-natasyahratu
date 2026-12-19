@@ -1,5 +1,6 @@
 """Kontroler PID sederhana untuk kecepatan motor."""
 
+DEFAULT_GAINS = {"kp": 1.2, "ki": 0.4, "kd": 0.05}
 
 class PID:
     """PID dengan batas output (saturasi)."""
