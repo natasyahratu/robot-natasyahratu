@@ -26,3 +26,10 @@ def test_reset():
     pid.reset()
     assert pid._integral == 0.0
     assert pid._prev_error == 0.0
+
+
+def test_anti_windup_membatasi_integral():
+    pid = PID(kp=0.0, ki=1.0, kd=0.0, integral_limit=5.0)
+    for _ in range(1000):
+        pid.update(10, 0, 0.1)
+    assert pid._integral == pytest.approx(5.0)
