@@ -1,0 +1,32 @@
+"""Kontroler PID sederhana untuk kecepatan motor."""
+
+
+class PID:
+    """PID dengan batas output (saturasi)."""
+
+    def __init__(self, kp, ki, kd, out_min=-100.0, out_max=100.0):
+        self.kp = kp
+        self.ki = ki
+        self.kd = kd
+        self.out_min = out_min
+        self.out_max = out_max
+        self._integral = 0.0
+        self._prev_error = 0.0
+
+    def reset(self):
+        """Kembalikan state internal ke nol."""
+        self._integral = 0.0
+        self._prev_error = 0.0
+
+    def update(self, setpoint, measurement, dt):
+        """Hitung output kontrol untuk satu langkah waktu dt (detik)."""
+        if dt <= 0:
+            raise ValueError("dt harus > 0")
+
+        error = setpoint - measurement
+        self._integral += error * dt
+        derivative = (error - self._prev_error) / dt
+        self._prev_error = error
+
+        output = self.kp * error + self.ki * self._integral + self.kd * derivative
+        return max(self.out_min, min(self.out_max, output))
